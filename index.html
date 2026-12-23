@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chemistry — 30-Day Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --accent: #34d399;
+      --accent-rgb: 52, 211, 153;
+      --accent-ink: #022c22;
+    }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #06070d;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    body {
+      background-image:
+        radial-gradient(ellipse 70% 45% at 15% -5%, rgba(var(--accent-rgb), 0.14), transparent 60%),
+        radial-gradient(ellipse 55% 40% at 85% 100%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: auto, auto, 28px 28px;
+    }
+    .font-display { font-family: 'Space Grotesk', Inter, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .accent-bg { background-color: var(--accent); color: var(--accent-ink); }
+    .accent-bg:hover { filter: brightness(1.08); }
+    .accent-text { color: var(--accent); }
+    .accent-soft {
+      background-color: rgba(var(--accent-rgb), 0.14);
+      border-color: rgba(var(--accent-rgb), 0.35);
+      color: var(--accent);
+    }
+    .accent-border { border-color: rgba(var(--accent-rgb), 0.45); }
+    .bento-card {
+      background: linear-gradient(160deg, rgba(19, 23, 35, 0.92) 0%, rgba(11, 13, 21, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16) 0%, rgba(14, 18, 30, 0.94) 55%, rgba(6, 78, 59, 0.25) 100%);
+      border: 1px solid rgba(var(--accent-rgb), 0.32);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .node-card {
+      background: linear-gradient(165deg, rgba(19, 23, 36, 0.92) 0%, rgba(11, 14, 23, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 160ms ease, border-color 160ms ease;
+    }
+    .node-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--accent-rgb), 0.48);
+    }
+    .node-done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(165deg, rgba(6, 78, 59, 0.32) 0%, rgba(11, 15, 24, 0.96) 100%);
+    }
+    .floating-dock {
+      background: rgba(13, 16, 26, 0.88);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    .top-hud {
+      background: rgba(6, 7, 13, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 9999px; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-dock { bottom: calc(0.85rem + env(safe-area-inset-bottom)); }
+    button, a, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+    @media (prefers-reduced-motion: reduce) {
+      .node-card:hover { transform: none !important; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased pb-28">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-30 top-hud safe-top">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl accent-bg flex items-center justify-center shrink-0">
+          <i data-lucide="flask-conical" class="w-4 h-4 stroke-[2.8]"></i>
+        </div>
+        <div class="min-w-0">
+          <div id="brandTitle" class="font-display text-sm sm:text-base font-bold text-white leading-none truncate">Chemistry</div>
+          <div id="hudSub" class="text-[11px] text-zinc-400 font-medium mt-0.5 truncate">Day 1 / 30 · 65 Classes</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-white/[0.05] border border-white/[0.09] text-zinc-300 text-xs font-bold mono">
+          <i data-lucide="timer" class="w-3.5 h-3.5 accent-text"></i>
+          <span id="hudMidnight">00:00:00</span>
+        </div>
+        <button id="settingsBtn" type="button" aria-label="Customize and settings" class="h-9 px-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-zinc-200 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Customize</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-6 pt-5 sm:pt-7 space-y-6">
+    <div id="storageWarningBanner" role="alert" class="hidden rounded-2xl border border-red-500/40 bg-red-950/50 p-3.5 text-red-100 flex items-center justify-between gap-3">
+      <span class="text-xs font-semibold">Storage unavailable — export a JSON backup to save progress.</span>
+      <button type="button" onclick="exportBackupJson()" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold shrink-0">Export</button>
+    </div>
+
+    <div id="viewRoot" class="space-y-6"></div>
+  </main>
+
+  <!-- FLOATING BOTTOM DOCK -->
+  <nav aria-label="Main navigation" class="fixed left-1/2 -translate-x-1/2 safe-dock z-40 floating-dock rounded-full p-1.5 flex items-center gap-1 max-w-[96vw]">
+    <button type="button" data-view="today" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+      <i data-lucide="crosshair" class="w-4 h-4"></i>
+      <span>Today</span>
+      <span id="dockTodayBadge" class="px-1.5 py-0.5 rounded-full text-[10px] leading-none mono accent-bg font-extrabold">2</span>
+    </button>
+    <button type="button" data-view="chapters" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+      <i data-lucide="layers" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Chapters</span>
+    </button>
+    <button type="button" data-view="calendar" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+      <i data-lucide="calendar-range" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">30 Days</span>
+    </button>
+    <button type="button" data-view="library" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+      <i data-lucide="search" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">All 65</span>
+    </button>
+  </nav>
+
+  <!-- CHAPTER DRAWER -->
+  <div id="chapterDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+    <div class="w-full max-w-lg h-full bg-[#0d1019] border-l border-white/[0.1] shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-[#111522]">
+        <div class="min-w-0">
+          <div id="drawerMeta" class="text-[11px] font-bold uppercase tracking-wider accent-text"></div>
+          <h2 id="drawerTitle" class="font-display text-lg font-bold text-white truncate"></h2>
+        </div>
+        <button id="closeDrawerBtn" type="button" aria-label="Close drawer" class="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="px-5 py-3 border-b border-white/[0.06] flex items-center gap-3">
+        <div class="flex-1 h-2 bg-white/[0.08] rounded-full overflow-hidden">
+          <div id="drawerProgressBar" class="h-full accent-bg transition-all duration-300" style="width:0%"></div>
+        </div>
+        <span id="drawerProgressText" class="mono text-xs font-bold text-emerald-300 shrink-0">0/0</span>
+      </div>
+      <div id="drawerList" class="flex-1 overflow-y-auto p-4 space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- WATCH MODAL -->
+  <div id="watchModal" role="dialog" aria-modal="true" aria-labelledby="watchTitle" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/85 backdrop-blur-md p-0 sm:p-6">
+    <div class="w-full max-w-3xl rounded-t-3xl sm:rounded-3xl bg-[#0e111b] border border-white/[0.12] shadow-2xl overflow-hidden flex flex-col max-h-[93dvh]">
+      <div class="px-5 py-3.5 border-b border-white/[0.08] flex items-center justify-between gap-3 bg-[#131726]">
+        <div class="min-w-0">
+          <div id="watchMeta" class="text-[11px] font-bold uppercase tracking-wider accent-text truncate"></div>
+          <h2 id="watchTitle" class="font-display text-base font-bold text-white truncate"></h2>
+        </div>
+        <button id="closeWatchBtn" type="button" aria-label="Close player" class="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-zinc-200 flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/[0.08]">
+          <iframe id="ytIframe" class="w-full h-full" src="about:blank" title="YouTube Class Player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <a id="openYtLink" href="#" target="_blank" rel="noopener noreferrer" class="h-10 px-4 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30 text-xs font-bold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Open on YT
+          </a>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="watchPrevBtn" type="button" class="h-10 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.09] text-zinc-200 text-xs font-bold flex items-center gap-1 disabled:opacity-35">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+            </button>
+            <button id="watchNextBtn" type="button" class="h-10 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.09] text-zinc-200 text-xs font-bold flex items-center gap-1 disabled:opacity-35">
+              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <span id="watchHint" class="text-xs text-zinc-400"></span>
+          <button id="watchCompleteBtn" type="button" class="h-11 px-5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 transition"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZE & SETTINGS MODAL -->
+  <div id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-[#0f131f] border border-white/[0.12] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh]">
+      <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between">
+        <h2 id="settingsTitle" class="font-display text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 accent-text"></i> Customize &amp; Rules
+        </h2>
+        <button id="closeSettingsBtn" type="button" aria-label="Close customize modal" class="w-9 h-9 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-zinc-300 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Custom Title -->
+        <div>
+          <label for="customTitleInput" class="block font-bold text-white mb-1.5">Tracker Title</label>
+          <input id="customTitleInput" type="text" maxlength="32" placeholder="Chemistry" class="w-full h-10 rounded-xl bg-black/40 border border-white/[0.12] px-3 text-sm text-white focus:border-white/40 focus:outline-none" />
+        </div>
+
+        <!-- Accent Color -->
+        <div>
+          <div class="font-bold text-white mb-2">Accent Color</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button type="button" data-accent="cyan" class="accent-swatch h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span class="w-3 h-3 rounded-full bg-cyan-400"></span> Cyan
+            </button>
+            <button type="button" data-accent="emerald" class="accent-swatch h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span> Green
+            </button>
+            <button type="button" data-accent="indigo" class="accent-swatch h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span class="w-3 h-3 rounded-full bg-indigo-400"></span> Indigo
+            </button>
+            <button type="button" data-accent="amber" class="accent-swatch h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span> Gold
+            </button>
+          </div>
+        </div>
+
+        <!-- Start Date -->
+        <div class="border-t border-white/[0.08] pt-4">
+          <label for="startDateInput" class="block font-bold text-white mb-1.5">Day 1 Start Date</label>
+          <div class="flex gap-2">
+            <input id="startDateInput" type="date" class="flex-1 h-10 rounded-xl bg-black/40 border border-white/[0.12] px-3 text-sm text-white focus:border-white/40 focus:outline-none" />
+            <button id="saveStartDateBtn" type="button" class="h-10 px-4 rounded-xl accent-bg font-extrabold text-xs">Apply</button>
+          </div>
+        </div>
+
+        <!-- Strict Order & Sound -->
+        <div class="border-t border-white/[0.08] pt-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-white">Strict Order Mode</div>
+              <p class="text-xs text-zinc-400">Finish earlier days before unlocking future days.</p>
+            </div>
+            <button id="strictToggleBtn" type="button" aria-pressed="true" class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold border transition shrink-0"></button>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-white">Completion Sound</div>
+              <p class="text-xs text-zinc-400">Play a short chime when marking done.</p>
+            </div>
+            <button id="soundToggleBtn" type="button" aria-pressed="true" class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold border transition shrink-0"></button>
+          </div>
+        </div>
+
+        <!-- Backup -->
+        <div class="border-t border-white/[0.08] pt-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white">Backup &amp; Data</span>
+            <span id="storageModeBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold border">Checking…</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonBtn" type="button" class="h-10 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 text-xs font-bold border border-white/[0.1] flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Export
+            </button>
+            <label class="h-10 px-3.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-zinc-200 text-xs font-bold border border-white/[0.1] flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i> Import
+              <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="resetAllBtn" type="button" class="h-10 px-3.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-300 text-xs font-bold border border-red-500/30 ml-auto">Reset</button>
+          </div>
+          <div id="resetConfirmBox" class="hidden p-3 rounded-xl bg-red-950/60 border border-red-500/40 flex items-center justify-between gap-2">
+            <span class="text-xs text-red-200">Erase all progress?</span>
+            <div class="flex gap-2">
+              <button id="confirmResetYes" type="button" class="px-3 py-1.5 rounded-lg bg-red-600 text-white text-xs font-bold">Yes</button>
+              <button id="confirmResetNo" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 text-zinc-200 text-xs font-bold">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full border text-xs font-bold shadow-2xl whitespace-nowrap"></div>
+
+  <script>
+    const CLASSES = [{"id":"p1-ch2-class1","num":1,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":1,"assignedDay":1,"url":"https://www.youtube.com/watch?v=aEKzgHrQgW0","videoId":"aEKzgHrQgW0"},{"id":"p1-ch2-class2","num":2,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":2,"assignedDay":2,"url":"https://www.youtube.com/watch?v=EAFoLMfKPxQ","videoId":"EAFoLMfKPxQ"},{"id":"p1-ch2-class3","num":3,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":3,"assignedDay":3,"url":"https://www.youtube.com/watch?v=nAsctZll3k8","videoId":"nAsctZll3k8"},{"id":"p1-ch2-class4","num":4,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":4,"assignedDay":4,"url":"https://www.youtube.com/watch?v=pqcxN9B5ePs","videoId":"pqcxN9B5ePs"},{"id":"p1-ch2-class5","num":5,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":5,"assignedDay":5,"url":"https://www.youtube.com/watch?v=aHQ-9k1RdS0","videoId":"aHQ-9k1RdS0"},{"id":"p1-ch2-class6","num":6,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":6,"assignedDay":6,"url":"https://www.youtube.com/watch?v=WVLmo2XmqXY","videoId":"WVLmo2XmqXY"},{"id":"p1-ch2-class7","num":7,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":7,"assignedDay":7,"url":"https://www.youtube.com/watch?v=KJg8gzfcblo","videoId":"KJg8gzfcblo"},{"id":"p1-ch2-class8","num":8,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":8,"assignedDay":8,"url":"https://www.youtube.com/watch?v=zEQej71e6yo","videoId":"zEQej71e6yo"},{"id":"p1-ch2-class9","num":9,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":9,"assignedDay":9,"url":"https://www.youtube.com/watch?v=PfCYmg4RfLE","videoId":"PfCYmg4RfLE"},{"id":"p1-ch2-class10","num":10,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":10,"assignedDay":10,"url":"https://www.youtube.com/watch?v=Ovs3rxRfw8g","videoId":"Ovs3rxRfw8g"},{"id":"p2-ch1-class1","num":11,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":1,"assignedDay":1,"url":"https://www.youtube.com/watch?v=eeOnPoQ_Akk","videoId":"eeOnPoQ_Akk"},{"id":"p2-ch1-class2","num":12,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":2,"assignedDay":1,"url":"https://www.youtube.com/watch?v=2cQbli-WyBQ","videoId":"2cQbli-WyBQ"},{"id":"p2-ch1-class3","num":13,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":3,"assignedDay":2,"url":"https://www.youtube.com/watch?v=v-5rMOYObTI","videoId":"v-5rMOYObTI"},{"id":"p2-ch1-class4","num":14,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":4,"assignedDay":3,"url":"https://www.youtube.com/watch?v=SHNRkz3JkmA","videoId":"SHNRkz3JkmA"},{"id":"p2-ch1-class5","num":15,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":5,"assignedDay":4,"url":"https://www.youtube.com/watch?v=wzJZNCpn2qA","videoId":"wzJZNCpn2qA"},{"id":"p2-ch1-class6","num":16,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":6,"assignedDay":5,"url":"https://www.youtube.com/watch?v=wV938TGdnEg","videoId":"wV938TGdnEg"},{"id":"p2-ch1-class7","num":17,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":7,"assignedDay":6,"url":"https://www.youtube.com/watch?v=TZLrYXll5d8","videoId":"TZLrYXll5d8"},{"id":"p2-ch1-class8","num":18,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":8,"assignedDay":7,"url":"https://www.youtube.com/watch?v=QG5obHzK8Ps","videoId":"QG5obHzK8Ps"},{"id":"p2-ch1-class9","num":19,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":9,"assignedDay":7,"url":"https://www.youtube.com/watch?v=6E63-1kB1mQ","videoId":"6E63-1kB1mQ"},{"id":"p2-ch1-class10","num":20,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":10,"assignedDay":8,"url":"https://www.youtube.com/watch?v=rp6SlCz9ejY","videoId":"rp6SlCz9ejY"},{"id":"p2-ch1-class11","num":21,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":11,"assignedDay":9,"url":"https://www.youtube.com/watch?v=J-o7GQ_78Og","videoId":"J-o7GQ_78Og"},{"id":"p2-ch1-class12","num":22,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":12,"assignedDay":10,"url":"https://www.youtube.com/watch?v=AKWwvplxmSI","videoId":"AKWwvplxmSI"},{"id":"p2-ch1-class13","num":23,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":13,"assignedDay":11,"url":"https://www.youtube.com/watch?v=JSgUeF4pDDk","videoId":"JSgUeF4pDDk"},{"id":"p2-ch1-class14","num":24,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":14,"assignedDay":13,"url":"https://www.youtube.com/watch?v=rE4lVRgzsi4","videoId":"rE4lVRgzsi4"},{"id":"p2-ch1-class15","num":25,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":15,"assignedDay":13,"url":"https://www.youtube.com/watch?v=N-Mn43MDJ2k","videoId":"N-Mn43MDJ2k"},{"id":"p1-ch3-class1","num":26,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":1,"assignedDay":14,"url":"https://www.youtube.com/watch?v=javxGzNqElQ","videoId":"javxGzNqElQ"},{"id":"p1-ch3-class2","num":27,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":2,"assignedDay":14,"url":"https://www.youtube.com/watch?v=VDk9AsTphwc","videoId":"VDk9AsTphwc"},{"id":"p1-ch3-class3","num":28,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":3,"assignedDay":14,"url":"https://www.youtube.com/watch?v=hJvQfUqp-ss","videoId":"hJvQfUqp-ss"},{"id":"p1-ch3-class4","num":29,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":4,"assignedDay":15,"url":"https://www.youtube.com/watch?v=kI0RPshrv4E","videoId":"kI0RPshrv4E"},{"id":"p1-ch3-class5","num":30,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":5,"assignedDay":15,"url":"https://www.youtube.com/watch?v=Vso59p7i4lk","videoId":"Vso59p7i4lk"},{"id":"p1-ch3-class6","num":31,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":6,"assignedDay":16,"url":"https://www.youtube.com/watch?v=1JfXm6VmfiQ","videoId":"1JfXm6VmfiQ"},{"id":"p1-ch3-class7","num":32,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":7,"assignedDay":16,"url":"https://www.youtube.com/watch?v=-XajTgypS5k","videoId":"-XajTgypS5k"},{"id":"p1-ch3-class8","num":33,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":8,"assignedDay":16,"url":"https://www.youtube.com/watch?v=MGiGIjK_abY","videoId":"MGiGIjK_abY"},{"id":"p1-ch3-class9","num":34,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":9,"assignedDay":17,"url":"https://www.youtube.com/watch?v=9iZQdaD6qwc","videoId":"9iZQdaD6qwc"},{"id":"p1-ch3-class10","num":35,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":10,"assignedDay":17,"url":"https://www.youtube.com/watch?v=AE84vtWr5v4","videoId":"AE84vtWr5v4"},{"id":"p1-ch3-class11","num":36,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":11,"assignedDay":18,"url":"https://www.youtube.com/watch?v=hNm9sPKf0lA","videoId":"hNm9sPKf0lA"},{"id":"p1-ch3-class12","num":37,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":12,"assignedDay":18,"url":"https://www.youtube.com/watch?v=7pEjTLoddCY","videoId":"7pEjTLoddCY"},{"id":"p1-ch3-class13","num":38,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":13,"assignedDay":19,"url":"https://www.youtube.com/watch?v=G9l91tKCESo","videoId":"G9l91tKCESo"},{"id":"p1-ch3-class14","num":39,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":14,"assignedDay":19,"url":"https://www.youtube.com/watch?v=chbtM7lxFkM","videoId":"chbtM7lxFkM"},{"id":"p1-ch4-class1","num":40,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":1,"assignedDay":19,"url":"https://www.youtube.com/watch?v=Rn3zA6XRIas","videoId":"Rn3zA6XRIas"},{"id":"p1-ch4-class2","num":41,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":2,"assignedDay":20,"url":"https://www.youtube.com/watch?v=fiIXjJ23wWk","videoId":"fiIXjJ23wWk"},{"id":"p1-ch4-class3","num":42,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":3,"assignedDay":20,"url":"https://www.youtube.com/watch?v=qkjC_ezzX38","videoId":"qkjC_ezzX38"},{"id":"p1-ch4-class4","num":43,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":4,"assignedDay":21,"url":"https://www.youtube.com/watch?v=cNGqvaMZggs","videoId":"cNGqvaMZggs"},{"id":"p1-ch4-class5","num":44,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":5,"assignedDay":21,"url":"https://www.youtube.com/watch?v=AqhbDmGuPvk","videoId":"AqhbDmGuPvk"},{"id":"p1-ch4-class6","num":45,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":6,"assignedDay":22,"url":"https://www.youtube.com/watch?v=3j5NEiEvOvY","videoId":"3j5NEiEvOvY"},{"id":"p2-ch2-class1","num":46,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":1,"assignedDay":22,"url":"https://www.youtube.com/watch?v=SaY-fWmG9YA","videoId":"SaY-fWmG9YA"},{"id":"p2-ch2-class2","num":47,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":2,"assignedDay":22,"url":"https://www.youtube.com/watch?v=M96XuEXuOcA","videoId":"M96XuEXuOcA"},{"id":"p2-ch2-class3","num":48,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":3,"assignedDay":23,"url":"https://www.youtube.com/watch?v=S0DpRZxOY0k","videoId":"S0DpRZxOY0k"},{"id":"p2-ch2-class4","num":49,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":4,"assignedDay":23,"url":"https://www.youtube.com/watch?v=Vh_9c1rC7ZA","videoId":"Vh_9c1rC7ZA"},{"id":"p2-ch2-class5","num":50,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":5,"assignedDay":24,"url":"https://www.youtube.com/watch?v=eZ2-Aw9utMg","videoId":"eZ2-Aw9utMg"},{"id":"p2-ch2-class6","num":51,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":6,"assignedDay":24,"url":"https://www.youtube.com/watch?v=yr7KEODmDCw","videoId":"yr7KEODmDCw"},{"id":"p2-ch2-class7","num":52,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":7,"assignedDay":25,"url":"https://www.youtube.com/watch?v=Y9cIpzi-IHc","videoId":"Y9cIpzi-IHc"},{"id":"p2-ch2-class8","num":53,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":8,"assignedDay":25,"url":"https://www.youtube.com/watch?v=O5HSG7T7XLc","videoId":"O5HSG7T7XLc"},{"id":"p2-ch2-class9","num":54,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":9,"assignedDay":25,"url":"https://www.youtube.com/watch?v=aGYiElp0V-I","videoId":"aGYiElp0V-I"},{"id":"p2-ch2-class10","num":55,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":10,"assignedDay":26,"url":"https://www.youtube.com/watch?v=m2jqRudrRK0","videoId":"m2jqRudrRK0"},{"id":"p2-ch2-class11","num":56,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":11,"assignedDay":26,"url":"https://www.youtube.com/watch?v=HBTaLktJjg0","videoId":"HBTaLktJjg0"},{"id":"p2-ch2-class12","num":57,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":12,"assignedDay":27,"url":"https://www.youtube.com/watch?v=i5w2n7ZzvHM","videoId":"i5w2n7ZzvHM"},{"id":"p2-ch3-class1","num":58,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":1,"assignedDay":27,"url":"https://www.youtube.com/watch?v=17x-aFNjVM0","videoId":"17x-aFNjVM0"},{"id":"p2-ch3-class2","num":59,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":2,"assignedDay":28,"url":"https://www.youtube.com/watch?v=-evz6V8tE3g","videoId":"-evz6V8tE3g"},{"id":"p2-ch3-class3","num":60,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":3,"assignedDay":28,"url":"https://www.youtube.com/watch?v=q_A_v16dEOs","videoId":"q_A_v16dEOs"},{"id":"p2-ch3-class4","num":61,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":4,"assignedDay":28,"url":"https://www.youtube.com/watch?v=7jGPk5pAfLQ","videoId":"7jGPk5pAfLQ"},{"id":"p2-ch3-class5","num":62,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":5,"assignedDay":29,"url":"https://www.youtube.com/watch?v=Sq_Dmr4c1DE","videoId":"Sq_Dmr4c1DE"},{"id":"p2-ch3-class6","num":63,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":6,"assignedDay":29,"url":"https://www.youtube.com/watch?v=NBeA0LLYk-4","videoId":"NBeA0LLYk-4"},{"id":"p2-ch3-class7","num":64,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":7,"assignedDay":30,"url":"https://www.youtube.com/watch?v=uhQmYVoNuuA","videoId":"uhQmYVoNuuA"},{"id":"p2-ch3-class8","num":65,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":8,"assignedDay":30,"url":"https://www.youtube.com/watch?v=ZmEj9jvE-o8","videoId":"ZmEj9jvE-o8"}];
+
+    const TOTAL_DAYS = 30;
+    const STORAGE_KEY = 'chemistry_tracker_30_v1';
+    const DB_NAME = 'ChemistryTrackerDB';
+    const DB_VERSION = 1;
+    const DB_STORE = 'state';
+    const VALID_IDS = new Set(CLASSES.map(c => c.id));
+    const SECTIONS = [...new Set(CLASSES.map(c => c.sectionKey))];
+    const STUDY_ORDER = [
+      'Paper 2 · Chapter 1',
+      'Paper 1 · Chapter 3',
+      'Paper 1 · Chapter 4',
+      'Paper 2 · Chapter 2',
+      'Paper 2 · Chapter 3'
+    ];
+    const ACCENTS = {
+      cyan:    { hex: '#22d3ee', rgb: '34, 211, 238', ink: '#020617' },
+      emerald: { hex: '#34d399', rgb: '52, 211, 153', ink: '#022c22' },
+      indigo:  { hex: '#818cf8', rgb: '129, 140, 248', ink: '#0f172a' },
+      amber:   { hex: '#fbbf24', rgb: '251, 191, 36', ink: '#1c1917' }
+    };
+
+    let state = loadLocalFallback() || defaultState();
+    let db = null;
+    let storageMode = 'checking';
+    let saveQueue = Promise.resolve();
+    let audioCtx = null;
+
+    let activeView = 'today'; // today | chapters | calendar | library
+    let drawerSection = null;
+    let currentWatchId = null;
+    let searchQuery = '';
+    let statusFilter = 'all';
+
+    function getLocalDateStr(d = new Date()) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function isValidDateStr(str) {
+      if (typeof str !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+      const [y, m, d] = str.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+    }
+    function defaultState() {
+      return {
+        startDate: getLocalDateStr(),
+        completed: {},
+        strictMode: true,
+        soundEnabled: true,
+        accent: 'emerald',
+        customTitle: 'Chemistry',
+        selectedDay: null,
+        updatedAt: 0
+      };
+    }
+    function normalizeState(p) {
+      if (!p || typeof p !== 'object' || Array.isArray(p)) return defaultState();
+      const clean = {};
+      if (p.completed && typeof p.completed === 'object') {
+        for (const [id, v] of Object.entries(p.completed)) {
+          if (!VALID_IDS.has(id)) continue;
+          if (typeof v === 'string' && v.trim()) clean[id] = v;
+          else if (v === true) clean[id] = new Date().toISOString();
+        }
+      }
+      return {
+        startDate: isValidDateStr(p.startDate) ? p.startDate : getLocalDateStr(),
+        completed: clean,
+        strictMode: typeof p.strictMode === 'boolean' ? p.strictMode : true,
+        soundEnabled: typeof p.soundEnabled === 'boolean' ? p.soundEnabled : true,
+        accent: ACCENTS[p.accent] ? p.accent : 'emerald',
+        customTitle: (typeof p.customTitle === 'string' && p.customTitle.trim()) ? p.customTitle.trim().slice(0, 32) : 'Chemistry',
+        selectedDay: Number.isInteger(p.selectedDay) && p.selectedDay >= 1 && p.selectedDay <= TOTAL_DAYS ? p.selectedDay : null,
+        updatedAt: typeof p.updatedAt === 'number' && Number.isFinite(p.updatedAt) ? p.updatedAt : 0
+      };
+    }
+    function loadLocalFallback() {
+      try { const r = localStorage.getItem(STORAGE_KEY); return r ? normalizeState(JSON.parse(r)) : null; } catch { return null; }
+    }
+    function writeLocalFallback(snap) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(snap)); return true; } catch { return false; }
+    }
+    function openDB() {
+      return new Promise((res, rej) => {
+        if (typeof indexedDB === 'undefined') return rej();
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(DB_STORE)) req.result.createObjectStore(DB_STORE, { keyPath: 'id' }); };
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej();
+      });
+    }
+    function readDB(d) {
+      return new Promise((res, rej) => {
+        const req = d.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).get('main');
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej();
+      });
+    }
+    function writeDB(d, snap) {
+      return new Promise((res, rej) => {
+        const tx = d.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put({ id: 'main', updatedAt: new Date(snap.updatedAt || Date.now()).toISOString(), state: snap });
+        tx.oncomplete = res; tx.onerror = rej;
+      });
+    }
+    function saveState() {
+      state.updatedAt = Date.now();
+      const snap = JSON.parse(JSON.stringify(state));
+      const lok = writeLocalFallback(snap);
+      saveQueue = saveQueue.catch(() => {}).then(async () => {
+        let iok = false;
+        if (db) { try { await writeDB(db, snap); iok = true; } catch { db = null; } }
+        storageMode = iok ? 'indexeddb' : (lok ? 'localstorage' : 'memory');
+        updateStorageUI();
+      });
+    }
+    async function initStorage() {
+      const local = loadLocalFallback();
+      try {
+        db = await openDB();
+        const stored = await readDB(db);
+        if (stored && stored.state) {
+          const idbS = normalizeState(stored.state);
+          if (local && (local.updatedAt || 0) > (idbS.updatedAt || 0)) { state = local; await writeDB(db, state); }
+          else { state = idbS; writeLocalFallback(state); }
+        } else if (local) { state = local; await writeDB(db, state); }
+        else { state = defaultState(); await writeDB(db, state); writeLocalFallback(state); }
+        storageMode = 'indexeddb';
+      } catch {
+        db = null; state = local || defaultState();
+        storageMode = (writeLocalFallback(state) || local) ? 'localstorage' : 'memory';
+      }
+      updateStorageUI();
+    }
+    function applyTheme() {
+      const a = ACCENTS[state.accent] || ACCENTS.cyan;
+      const root = document.documentElement.style;
+      root.setProperty('--accent', a.hex);
+      root.setProperty('--accent-rgb', a.rgb);
+      root.setProperty('--accent-ink', a.ink);
+      const bt = document.getElementById('brandTitle');
+      if (bt) bt.textContent = state.customTitle || 'Chemistry';
+    }
+    function updateStorageUI() {
+      const warn = document.getElementById('storageWarningBanner');
+      if (warn) warn.classList.toggle('hidden', storageMode !== 'memory');
+      const b = document.getElementById('storageModeBadge');
+      if (!b) return;
+      b.textContent = storageMode === 'indexeddb' ? 'IndexedDB Active' : (storageMode === 'localstorage' ? 'localStorage' : 'Memory Only');
+      b.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold border ' +
+        (storageMode === 'indexeddb' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' :
+         storageMode === 'localstorage' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
+         'bg-red-500/15 text-red-300 border-red-500/30');
+    }
+
+    function showToast(msg, type = 'info') {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full border text-xs font-bold shadow-2xl whitespace-nowrap ' +
+        (type === 'error' ? 'bg-red-950 border-red-500/50 text-red-200' :
+         type === 'success' ? 'bg-emerald-500 border-emerald-300 text-slate-950' :
+         'bg-[#181c2c] border-white/15 text-white');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+    function playChime(type = 'done') {
+      if (!state.soundEnabled) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const now = audioCtx.currentTime;
+        (type === 'fanfare' ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 987.77]).forEach((f, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.11, now + i * 0.08);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.23);
+        });
+      } catch {}
+    }
+
+    function getTiming(now = new Date()) {
+      const [y, m, d] = (isValidDateStr(state.startDate) ? state.startDate : getLocalDateStr(now)).split('-').map(Number);
+      const deadline = new Date(y, m - 1, d + TOTAL_DAYS - 1, 23, 59, 59, 999);
+      const diff = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000);
+      const clampedDay = Math.min(TOTAL_DAYS, Math.max(1, diff + 1));
+      const isExpired = now.getTime() > deadline.getTime() || diff >= TOTAL_DAYS;
+      const remainingMs = isExpired ? 0 : Math.max(0, deadline.getTime() - now.getTime());
+      const daysLeft = isExpired ? 0 : (diff < 0 ? TOTAL_DAYS : Math.max(1, TOTAL_DAYS - diff));
+      const midnightMs = Math.max(0, new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).getTime() - now.getTime());
+      return { deadline, clampedDay, remainingMs, daysLeft, midnightMs, isExpired };
+    }
+    function getLock(v, timing = getTiming()) {
+      if (!v || !state.strictMode || !!state.completed[v.id]) return { locked: false, reason: '' };
+      const idx = CLASSES.findIndex(c => c.id === v.id);
+      const earlierPending = idx > 0 ? CLASSES.slice(0, idx).find(c => !state.completed[c.id]) : null;
+      if (earlierPending) {
+        const section = `${earlierPending.paper} · Ch ${earlierPending.chapterNo}`;
+        return { locked: true, reason: `Finish ${section}, Class ${earlierPending.classNum} first` };
+      }
+      if (!timing.isExpired && v.assignedDay > timing.clampedDay) return { locked: true, reason: `Day ${v.assignedDay} locked` };
+      return { locked: false, reason: '' };
+    }
+    function fmtDur(ms) {
+      const s = Math.floor(ms / 1000);
+      return `${String(Math.floor(s / 86400)).padStart(2, '0')}d ${String(Math.floor((s % 86400) / 3600)).padStart(2, '0')}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m ${String(s % 60).padStart(2, '0')}s`;
+    }
+    function fmtHMS(ms) {
+      const s = Math.floor(ms / 1000);
+      return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function computeStats() {
+      const timing = getTiming();
+      const doneCount = CLASSES.filter(v => !!state.completed[v.id]).length;
+      const remaining = CLASSES.length - doneCount;
+      const overdue = CLASSES.filter(v => !state.completed[v.id] && (timing.isExpired ? v.assignedDay <= TOTAL_DAYS : v.assignedDay < timing.clampedDay));
+      const todayClasses = CLASSES.filter(v => v.assignedDay === timing.clampedDay);
+      const todayDone = todayClasses.filter(v => !!state.completed[v.id]).length;
+      const pace = remaining === 0 ? 0 : (timing.isExpired || timing.daysLeft <= 0 ? null : remaining / timing.daysLeft);
+      const next = CLASSES.find(v => !state.completed[v.id]) || null;
+      return { timing, doneCount, remaining, overdue, todayClasses, todayDone, pace, next };
+    }
+
+    function updateClocks() {
+      const t = getTiming();
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      set('hudMidnight', fmtHMS(t.midnightMs));
+      set('hudSub', `Day ${t.clampedDay} / ${TOTAL_DAYS} · ${CLASSES.length} Classes`);
+      set('todaySprintClock', t.isExpired ? '00d 00h 00m 00s' : fmtDur(t.remainingMs));
+      set('todayMidnightClock', fmtHMS(t.midnightMs));
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function renderLectureRow(v, timing) {
+      const done = !!state.completed[v.id];
+      const overdue = !done && (timing.isExpired ? v.assignedDay <= TOTAL_DAYS : v.assignedDay < timing.clampedDay);
+      const lock = getLock(v, timing);
+      return `
+        <div class="rounded-2xl border px-3.5 py-3 flex items-center justify-between gap-3 transition ${done ? 'bg-emerald-950/25 border-emerald-500/25' : overdue ? 'bg-red-950/30 border-red-500/35' : 'bg-white/[0.03] hover:bg-white/[0.06] border-white/[0.08]'}">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <button type="button" onclick="toggleDone('${v.id}')" aria-label="Toggle Class ${v.num}" class="w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 transition ${done ? 'bg-emerald-400 border-emerald-400 text-slate-950' : lock.locked ? 'border-zinc-700 text-zinc-600 cursor-not-allowed' : 'border-zinc-600 hover:border-white text-transparent'}">
+              <i data-lucide="${done ? 'check' : lock.locked ? 'lock' : 'check'}" class="w-4 h-4 stroke-[2.8]"></i>
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs sm:text-sm font-bold truncate ${done ? 'line-through text-zinc-500' : 'text-white'}">${v.paper.replace('Paper ', 'P')} ${v.chapter.replace('Chapter ', 'Ch')} — Class ${String(v.classNum).padStart(2, '0')}</span>
+                ${overdue ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-red-500/20 text-red-300">OVERDUE</span>' : ''}
+              </div>
+              <div class="text-[11px] text-zinc-400 mono">Day ${v.assignedDay} · #${v.num}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" aria-label="Open on YouTube" title="Open on YT" class="w-9 h-9 rounded-xl bg-red-500/10 hover:bg-red-500/25 text-red-300 border border-red-500/25 flex items-center justify-center transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+            <button type="button" onclick="openWatch('${v.id}')" class="h-9 px-3 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${done ? 'bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200' : 'accent-bg'}">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">${done ? 'Review' : 'Watch'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderToday(stats) {
+      const pending = [...stats.overdue, ...stats.todayClasses.filter(v => !stats.overdue.some(o => o.id === v.id))];
+      const t = stats.timing;
+      const pct = Math.round((stats.doneCount / CLASSES.length) * 100);
+      const currentSection = STUDY_ORDER.find(sk => CLASSES.some(v => v.sectionKey === sk && !state.completed[v.id]));
+      const currentRemaining = currentSection ? CLASSES.filter(v => v.sectionKey === currentSection && !state.completed[v.id]).length : 0;
+      const shortSection = sk => sk.replace('Paper 1', 'P1').replace('Paper 2', 'P2').replace('Chapter ', 'Ch ');
+      const roadmap = STUDY_ORDER.map((sk, i) => {
+        const left = CLASSES.filter(v => v.sectionKey === sk && !state.completed[v.id]).length;
+        return `${i ? '<span class="text-zinc-600 px-1">→</span>' : ''}<span class="${left ? 'text-zinc-200' : 'text-emerald-300'}">${shortSection(sk)}${left ? ` · ${left} left` : ' · Done'}</span>`;
+      }).join('');
+      const formattedDeadline = t.deadline.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+      return `
+        <section class="hero-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border accent-soft uppercase tracking-wider">Day ${t.clampedDay} / ${TOTAL_DAYS}</span>
+                ${stats.overdue.length ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-500/25 text-red-200 border border-red-400/35">${stats.overdue.length} Overdue</span>` : ''}
+              </div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-zinc-400 pt-1">${t.isExpired ? 'Deadline Reached' : 'Time Remaining'}</div>
+              <div id="todaySprintClock" class="mono text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-none">${t.isExpired ? '00d 00h 00m 00s' : fmtDur(t.remainingMs)}</div>
+              <div class="text-xs text-zinc-300/80">Target finish: <strong class="text-white">${formattedDeadline}</strong> · 11:59 PM</div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:flex sm:flex-col gap-2.5 shrink-0">
+              <div class="rounded-2xl bg-black/40 border border-white/[0.12] px-4 py-3 text-left sm:text-right">
+                <div class="text-[10px] font-bold uppercase tracking-widest accent-text">Time Left Today</div>
+                <div id="todayMidnightClock" class="mono text-xl sm:text-2xl font-extrabold text-white mt-0.5">${fmtHMS(t.midnightMs)}</div>
+              </div>
+              <div class="rounded-2xl bg-black/35 border border-white/[0.1] px-4 py-2.5 flex sm:justify-end items-center gap-3 text-xs">
+                <div class="sm:text-right">
+                  <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Pace</div>
+                  <div class="mono font-bold text-white">${stats.pace === null ? 'Time Up' : `${stats.pace.toFixed(1)}/d`}</div>
+                </div>
+                <div class="h-6 w-px bg-white/10"></div>
+                <div class="sm:text-right">
+                  <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-bold">Done</div>
+                  <div class="mono font-bold text-emerald-300">${pct}%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/[0.1]">
+            <div class="text-xs text-zinc-200">
+              Today: <strong class="mono text-white">${stats.todayDone} / ${stats.todayClasses.length}</strong> · Overall: <strong class="mono text-white">${stats.doneCount} / ${CLASSES.length}</strong>
+            </div>
+            ${stats.next ? `<button type="button" onclick="openWatch('${stats.next.id}')" class="h-10 px-4 rounded-xl accent-bg text-xs font-extrabold flex items-center gap-1.5 transition"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> Play Next</button>` : ''}
+          </div>
+        </section>
+
+        <section class="bento-card rounded-2xl p-4 space-y-2">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest accent-text">Updated study order</div>
+          <div class="text-sm font-bold text-white">${currentSection ? `Current focus: ${shortSection(currentSection)} · ${currentRemaining} classes left` : 'All planned chapters completed'}</div>
+          <div class="text-[11px] leading-5">${roadmap}</div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-3 px-0.5">
+            <div>
+              <h1 class="font-display text-lg sm:text-xl font-bold text-white">Today's Tasks</h1>
+              <p class="text-xs text-zinc-400">${stats.overdue.length ? `${stats.overdue.length} overdue + today's classes` : `Day ${t.clampedDay} · ${[...new Set(stats.todayClasses.map(c => c.sectionKey))].join(' · ')}`}</p>
+            </div>
+            <button type="button" onclick="switchView('chapters')" class="text-xs font-bold accent-text hover:underline">All Chapters</button>
+          </div>
+          <div class="space-y-2.5">${pending.length ? pending.map(v => renderLectureRow(v, t)).join('') : '<div class="bento-card rounded-3xl p-10 text-center font-display text-lg font-bold text-emerald-300">All caught up for today!</div>'}</div>
+        </section>
+      `;
+    }
+
+    function renderChapterGroup(paperPrefix, title, subtitle) {
+      const accentHex = ACCENTS[state.accent]?.hex || '#34d399';
+      const chapters = SECTIONS.filter(sk => sk.startsWith(paperPrefix));
+      const totalList = CLASSES.filter(v => v.sectionKey.startsWith(paperPrefix));
+      const totalDone = totalList.filter(v => !!state.completed[v.id]).length;
+      const cards = chapters.map(sk => {
+        const items = CLASSES.filter(v => v.sectionKey === sk);
+        const done = items.filter(v => !!state.completed[v.id]).length;
+        const pct = Math.round((done / items.length) * 100);
+        const full = done === items.length;
+        const minD = items[0].assignedDay, maxD = items[items.length - 1].assignedDay;
+        const dayStr = minD === maxD ? `D${minD}` : `D${minD}–${maxD}`;
+        const dashOffset = String(113.1 - (113.1 * pct) / 100);
+        return `
+          <button type="button" onclick="openDrawer('${sk}')" class="node-card ${full ? 'node-done' : ''} rounded-2xl p-3.5 text-left flex flex-col justify-between gap-3 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="relative w-11 h-11 shrink-0">
+                <svg viewBox="0 0 44 44" class="w-full h-full">
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="4" />
+                  <circle cx="22" cy="22" r="18" fill="none" stroke="${full ? '#34d399' : accentHex}" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="${dashOffset}" class="ring-progress" />
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center font-display font-bold text-xs text-white">${full ? '✓' : items[0].chapterNo}</div>
+              </div>
+              <span class="mono text-[10px] ${full ? 'text-emerald-300 font-bold' : 'text-zinc-500'}">${full ? 'DONE' : dayStr}</span>
+            </div>
+            <div>
+              <div class="font-display text-sm font-bold text-white truncate">Chapter ${items[0].chapterNo}</div>
+              <div class="mono text-[11px] text-zinc-400 mt-0.5">${done} / ${items.length}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      return `
+        <section class="space-y-3">
+          <div class="flex items-end justify-between gap-3 px-0.5">
+            <div>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-white">${title}</h2>
+              <p class="text-xs text-zinc-400">${subtitle}</p>
+            </div>
+            <span class="mono text-xs font-bold text-zinc-300">${totalDone} / ${totalList.length}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">${cards}</div>
+        </section>
+      `;
+    }
+
+    function renderChapters() {
+      return `
+        ${renderChapterGroup('Paper 1', 'Paper 1', '3 chapters · 30 classes · Days 1–30')}
+        ${renderChapterGroup('Paper 2', 'Paper 2', '3 chapters · 35 classes · Days 1–30')}
+      `;
+    }
+
+    function renderCalendar(stats) {
+      const sel = state.selectedDay || stats.timing.clampedDay;
+      let grid = '<div class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-1.5">';
+      for (let d = 1; d <= TOTAL_DAYS; d++) {
+        const items = CLASSES.filter(v => v.assignedDay === d);
+        const done = items.filter(v => !!state.completed[v.id]).length;
+        const full = done === items.length;
+        const past = stats.timing.isExpired ? d <= TOTAL_DAYS : d < stats.timing.clampedDay;
+        let cls = 'bg-white/[0.04] border-white/[0.08] text-zinc-400';
+        if (full) cls = 'bg-emerald-500/25 border-emerald-400/50 text-emerald-200';
+        else if (past) cls = 'bg-red-500/20 border-red-400/40 text-red-200';
+        else if (d === stats.timing.clampedDay) cls = 'accent-soft';
+        grid += `<button type="button" onclick="selectCalDay(${d})" class="py-2 rounded-xl border text-[11px] font-bold mono transition ${cls} ${d === sel ? 'ring-2 ring-white' : ''}">D${d}</button>`;
+      }
+      grid += '</div>';
+      const selItems = CLASSES.filter(v => v.assignedDay === sel);
+      return `
+        <div><h1 class="font-display text-2xl font-bold text-white">30-Day Schedule</h1><p class="text-xs text-zinc-400 mt-0.5">Select any day to view its classes.</p></div>
+        <div class="bento-card rounded-3xl p-4">${grid}</div>
+        <div class="space-y-2.5"><h2 class="font-display text-base font-bold text-white">Day ${sel} · ${[...new Set(selItems.map(c => c.sectionKey))].join(' · ')}</h2>${selItems.map(v => renderLectureRow(v, stats.timing)).join('')}</div>
+      `;
+    }
+
+    function renderLibrary(stats) {
+      const q = searchQuery.toLowerCase();
+      const filtered = CLASSES.filter(v => {
+        if (statusFilter === 'done' && !state.completed[v.id]) return false;
+        if (statusFilter === 'pending' && state.completed[v.id]) return false;
+        if (q && !`${v.sectionKey} ${v.paper} ${v.chapter} class ${v.classNum} day ${v.assignedDay} #${v.num}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      return `
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="libSearch" type="text" value="${escapeHtml(searchQuery)}" placeholder="Search chapters, days, or class #..." class="w-full h-11 pl-10 pr-4 rounded-2xl bg-[#111522] border border-white/[0.1] text-sm text-white placeholder-zinc-500 focus:border-white/40 focus:outline-none" />
+          </div>
+          <select id="libStatus" class="h-11 px-3.5 rounded-2xl bg-[#111522] border border-white/[0.1] text-xs font-bold text-zinc-200 focus:outline-none">
+            <option value="all" ${statusFilter === 'all' ? 'selected' : ''}>All (${CLASSES.length})</option>
+            <option value="pending" ${statusFilter === 'pending' ? 'selected' : ''}>Pending</option>
+            <option value="done" ${statusFilter === 'done' ? 'selected' : ''}>Completed</option>
+          </select>
+        </div>
+        <div id="libCount" class="text-xs text-zinc-400 mono">Showing ${filtered.length} / ${CLASSES.length}</div>
+        <div id="libList" class="space-y-2">${filtered.map(v => renderLectureRow(v, stats.timing)).join('')}</div>
+      `;
+    }
+
+    function renderAll() {
+      applyTheme();
+      const stats = computeStats();
+      updateClocks();
+      const pendingToday = stats.overdue.length + (stats.todayClasses.length - stats.todayDone);
+      document.getElementById('dockTodayBadge').textContent = pendingToday;
+
+      document.querySelectorAll('.dock-btn').forEach(b => {
+        const on = b.dataset.view === activeView;
+        b.className = 'dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0 ' +
+          (on ? 'bg-white text-slate-950 shadow-lg' : 'text-zinc-300 hover:bg-white/[0.08] hover:text-white');
+      });
+
+      const root = document.getElementById('viewRoot');
+      if (activeView === 'today') root.innerHTML = renderToday(stats);
+      else if (activeView === 'chapters') root.innerHTML = renderChapters();
+      else if (activeView === 'calendar') root.innerHTML = renderCalendar(stats);
+      else {
+        root.innerHTML = renderLibrary(stats);
+        document.getElementById('libSearch').addEventListener('input', e => {
+          searchQuery = e.target.value;
+          const q = searchQuery.toLowerCase();
+          const f = CLASSES.filter(v => (statusFilter === 'all' || (statusFilter === 'done' ? !!state.completed[v.id] : !state.completed[v.id])) && (!q || `${v.sectionKey} ${v.paper} ${v.chapter} class ${v.classNum} day ${v.assignedDay} #${v.num}`.toLowerCase().includes(q)));
+          document.getElementById('libCount').textContent = `Showing ${f.length} / ${CLASSES.length}`;
+          document.getElementById('libList').innerHTML = f.map(v => renderLectureRow(v, stats.timing)).join('');
+          if (window.lucide) lucide.createIcons();
+        });
+        document.getElementById('libStatus').addEventListener('change', e => { statusFilter = e.target.value; renderAll(); });
+      }
+
+      if (drawerSection) refreshDrawer(stats.timing);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function refreshDrawer(timing = getTiming()) {
+      const list = CLASSES.filter(v => v.sectionKey === drawerSection);
+      if (!list.length) return;
+      const done = list.filter(v => !!state.completed[v.id]).length;
+      const pct = Math.round((done / list.length) * 100);
+      document.getElementById('drawerMeta').textContent = `${list[0].paper} · Days ${list[0].assignedDay}–${list[list.length - 1].assignedDay}`;
+      document.getElementById('drawerTitle').textContent = list[0].chapter;
+      document.getElementById('drawerProgressBar').style.width = `${pct}%`;
+      document.getElementById('drawerProgressText').textContent = `${done}/${list.length}`;
+      document.getElementById('drawerList').innerHTML = list.map(v => renderLectureRow(v, timing)).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.switchView = function(v) { activeView = v; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+    window.selectCalDay = function(d) { state.selectedDay = d; saveState(); renderAll(); };
+    window.openDrawer = function(sk) {
+      drawerSection = sk; refreshDrawer();
+      const d = document.getElementById('chapterDrawer'); d.classList.remove('hidden'); d.classList.add('flex');
+    };
+    function closeDrawer() {
+      drawerSection = null;
+      const d = document.getElementById('chapterDrawer'); d.classList.add('hidden'); d.classList.remove('flex');
+    }
+
+    window.openWatch = function(id) {
+      const v = CLASSES.find(x => x.id === id); if (!v) return;
+      currentWatchId = id;
+      document.getElementById('watchMeta').textContent = `${v.sectionKey} · Day ${v.assignedDay}`;
+      document.getElementById('watchTitle').textContent = `${v.paper} · ${v.chapter} — Class ${String(v.classNum).padStart(2, '0')} (#${v.num})`;
+      document.getElementById('ytIframe').src = `https://www.youtube.com/embed/${v.videoId}?rel=0`;
+      document.getElementById('openYtLink').href = v.url;
+      const idx = CLASSES.findIndex(x => x.id === id);
+      document.getElementById('watchPrevBtn').disabled = idx <= 0;
+      document.getElementById('watchNextBtn').disabled = idx >= CLASSES.length - 1;
+      syncWatchBtn();
+      const m = document.getElementById('watchModal'); m.classList.remove('hidden'); m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    };
+    function syncWatchBtn() {
+      if (!currentWatchId) return;
+      const v = CLASSES.find(x => x.id === currentWatchId);
+      const done = !!state.completed[currentWatchId];
+      const lock = getLock(v);
+      const btn = document.getElementById('watchCompleteBtn');
+      const hint = document.getElementById('watchHint');
+      if (done) {
+        btn.className = 'h-11 px-5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] text-zinc-200 border border-white/[0.12] font-bold text-sm flex items-center justify-center gap-2';
+        btn.innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Mark Undone';
+        hint.textContent = 'Completed.';
+      } else if (lock.locked) {
+        btn.className = 'h-11 px-5 rounded-xl bg-zinc-800 text-zinc-500 border border-white/[0.08] font-bold text-sm flex items-center justify-center gap-2 cursor-not-allowed';
+        btn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i> ${lock.reason}`;
+        hint.textContent = lock.reason;
+      } else {
+        btn.className = 'h-11 px-5 rounded-xl accent-bg font-extrabold text-sm flex items-center justify-center gap-2';
+        btn.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i> Mark Complete';
+        hint.textContent = 'Ready to complete.';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeWatch() {
+      document.getElementById('ytIframe').src = 'about:blank';
+      const m = document.getElementById('watchModal'); m.classList.add('hidden'); m.classList.remove('flex');
+      currentWatchId = null;
+    }
+
+    window.toggleDone = function(id) {
+      const v = CLASSES.find(x => x.id === id); if (!v) return;
+      const lock = getLock(v);
+      if (lock.locked) { showToast(lock.reason, 'error'); return; }
+      if (state.completed[id]) {
+        delete state.completed[id]; saveState(); showToast('Marked undone.', 'info');
+      } else {
+        state.completed[id] = new Date().toISOString(); saveState();
+        const chDone = CLASSES.filter(x => x.sectionKey === v.sectionKey).every(x => !!state.completed[x.id]);
+        playChime(chDone ? 'fanfare' : 'done');
+        showToast(chDone ? `${v.sectionKey} completed.` : 'Marked complete.', 'success');
+      }
+      renderAll();
+      if (currentWatchId) syncWatchBtn();
+    };
+
+    function syncSettingsUI() {
+      document.getElementById('customTitleInput').value = state.customTitle || 'Chemistry';
+      document.getElementById('startDateInput').value = state.startDate;
+      const sb = document.getElementById('strictToggleBtn');
+      sb.textContent = state.strictMode ? 'ON' : 'OFF';
+      sb.setAttribute('aria-pressed', String(state.strictMode));
+      sb.className = 'min-h-[36px] px-3.5 rounded-xl text-xs font-bold border transition shrink-0 ' +
+        (state.strictMode ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-white/[0.06] text-zinc-400 border-white/10');
+      const snd = document.getElementById('soundToggleBtn');
+      snd.textContent = state.soundEnabled ? 'ON' : 'OFF';
+      snd.setAttribute('aria-pressed', String(state.soundEnabled));
+      snd.className = 'min-h-[36px] px-3.5 rounded-xl text-xs font-bold border transition shrink-0 ' +
+        (state.soundEnabled ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-white/[0.06] text-zinc-400 border-white/10');
+      document.querySelectorAll('.accent-swatch').forEach(btn => {
+        const on = btn.dataset.accent === state.accent;
+        btn.className = 'accent-swatch h-10 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition ' +
+          (on ? 'bg-white/15 border-white/50 text-white' : 'bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:bg-white/[0.08]');
+      });
+      updateStorageUI();
+    }
+
+    function openSettings() {
+      syncSettingsUI();
+      document.getElementById('resetConfirmBox').classList.add('hidden');
+      const m = document.getElementById('settingsModal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeSettings() {
+      const m = document.getElementById('settingsModal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => window.switchView(b.dataset.view)));
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    document.getElementById('chapterDrawer').addEventListener('click', e => { if (e.target.id === 'chapterDrawer') closeDrawer(); });
+    document.getElementById('closeWatchBtn').addEventListener('click', closeWatch);
+    document.getElementById('watchModal').addEventListener('click', e => { if (e.target.id === 'watchModal') closeWatch(); });
+    document.getElementById('watchPrevBtn').addEventListener('click', () => {
+      const i = CLASSES.findIndex(x => x.id === currentWatchId); if (i > 0) window.openWatch(CLASSES[i - 1].id);
+    });
+    document.getElementById('watchNextBtn').addEventListener('click', () => {
+      const i = CLASSES.findIndex(x => x.id === currentWatchId); if (i >= 0 && i < CLASSES.length - 1) window.openWatch(CLASSES[i + 1].id);
+    });
+    document.getElementById('watchCompleteBtn').addEventListener('click', () => {
+      if (!currentWatchId) return;
+      const wasDone = !!state.completed[currentWatchId];
+      window.toggleDone(currentWatchId);
+      if (!wasDone && state.completed[currentWatchId]) closeWatch();
+    });
+
+    document.getElementById('settingsBtn').addEventListener('click', openSettings);
+    document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+    document.getElementById('settingsModal').addEventListener('click', e => { if (e.target.id === 'settingsModal') closeSettings(); });
+    document.getElementById('customTitleInput').addEventListener('input', e => {
+      state.customTitle = e.target.value.trim() || 'Chemistry';
+      saveState(); applyTheme();
+    });
+    document.querySelectorAll('.accent-swatch').forEach(btn => btn.addEventListener('click', () => {
+      state.accent = btn.dataset.accent;
+      saveState(); syncSettingsUI(); renderAll();
+    }));
+    document.getElementById('strictToggleBtn').addEventListener('click', () => {
+      state.strictMode = !state.strictMode; saveState(); syncSettingsUI(); renderAll();
+    });
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled; saveState(); syncSettingsUI();
+      if (state.soundEnabled) playChime('done');
+    });
+    document.getElementById('saveStartDateBtn').addEventListener('click', () => {
+      const v = document.getElementById('startDateInput').value;
+      if (!isValidDateStr(v)) return showToast('Invalid date.', 'error');
+      state.startDate = v; saveState(); renderAll(); showToast(`Day 1 set to ${v}`, 'success');
+    });
+    window.exportBackupJson = function() {
+      const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = `chemistry-${TOTAL_DAYS}-day-backup-${getLocalDateStr()}.json`; a.click(); URL.revokeObjectURL(u);
+      showToast('Backup exported.', 'success');
+    };
+    document.getElementById('exportJsonBtn').addEventListener('click', window.exportBackupJson);
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d || typeof d.completed !== 'object') return showToast('Invalid JSON.', 'error');
+          state = normalizeState({ ...state, ...d, completed: { ...state.completed, ...d.completed } });
+          saveState(); syncSettingsUI(); renderAll(); showToast('Progress imported.', 'success');
+        } catch { showToast('Parse failed.', 'error'); } finally { e.target.value = ''; }
+      };
+      r.readAsText(f);
+    });
+    document.getElementById('resetAllBtn').addEventListener('click', () => document.getElementById('resetConfirmBox').classList.remove('hidden'));
+    document.getElementById('confirmResetNo').addEventListener('click', () => document.getElementById('resetConfirmBox').classList.add('hidden'));
+    document.getElementById('confirmResetYes').addEventListener('click', () => {
+      state = defaultState(); saveState(); closeSettings(); renderAll(); showToast('Reset to Day 1.', 'info');
+    });
+
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeWatch(); closeDrawer(); closeSettings(); } });
+    window.addEventListener('pagehide', () => writeLocalFallback(state));
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') writeLocalFallback(state); });
+
+    (async function boot() {
+      await initStorage();
+      renderAll();
+      setInterval(updateClocks, 1000);
+    })();
+  </script>
+</body>
+</html>
