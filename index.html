@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Chemistry — 30-Day Tracker</title>
+  <title>Paper 1 · Chapter 3 — Chemistry Tracker</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -121,8 +121,8 @@
           <i data-lucide="flask-conical" class="w-4 h-4 stroke-[2.8]"></i>
         </div>
         <div class="min-w-0">
-          <div id="brandTitle" class="font-display text-sm sm:text-base font-bold text-white leading-none truncate">Chemistry</div>
-          <div id="hudSub" class="text-[11px] text-zinc-400 font-medium mt-0.5 truncate">Day 1 / 30 · 65 Classes</div>
+          <div id="brandTitle" class="font-display text-sm sm:text-base font-bold text-white leading-none truncate">Paper 1 · Chapter 3</div>
+          <div id="hudSub" class="text-[11px] text-zinc-400 font-medium mt-0.5 truncate">Day 1 / 13 · 14 Classes</div>
         </div>
       </div>
 
@@ -162,11 +162,11 @@
     </button>
     <button type="button" data-view="calendar" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
       <i data-lucide="calendar-range" class="w-4 h-4"></i>
-      <span class="hidden sm:inline">30 Days</span>
+      <span class="hidden sm:inline">13 Days</span>
     </button>
     <button type="button" data-view="library" class="dock-btn h-10 px-3.5 sm:px-4 rounded-full text-xs font-bold flex items-center gap-1.5 transition shrink-0">
       <i data-lucide="search" class="w-4 h-4"></i>
-      <span class="hidden sm:inline">All 65</span>
+      <span class="hidden sm:inline">All 14</span>
     </button>
   </nav>
 
@@ -244,7 +244,7 @@
         <!-- Custom Title -->
         <div>
           <label for="customTitleInput" class="block font-bold text-white mb-1.5">Tracker Title</label>
-          <input id="customTitleInput" type="text" maxlength="32" placeholder="Chemistry" class="w-full h-10 rounded-xl bg-black/40 border border-white/[0.12] px-3 text-sm text-white focus:border-white/40 focus:outline-none" />
+          <input id="customTitleInput" type="text" maxlength="32" placeholder="Paper 1 · Chapter 3" class="w-full h-10 rounded-xl bg-black/40 border border-white/[0.12] px-3 text-sm text-white focus:border-white/40 focus:outline-none" />
         </div>
 
         <!-- Accent Color -->
@@ -280,7 +280,7 @@
           <div class="flex items-center justify-between gap-3">
             <div>
               <div class="font-bold text-white">Strict Order Mode</div>
-              <p class="text-xs text-zinc-400">Finish earlier days before unlocking future days.</p>
+              <p class="text-xs text-zinc-400">Complete the earlier classes first. Turn this off to work ahead.</p>
             </div>
             <button id="strictToggleBtn" type="button" aria-pressed="true" class="min-h-[36px] px-3.5 rounded-xl text-xs font-bold border transition shrink-0"></button>
           </div>
@@ -325,22 +325,16 @@
   <div id="toast" role="status" aria-live="polite" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full border text-xs font-bold shadow-2xl whitespace-nowrap"></div>
 
   <script>
-    const CLASSES = [{"id":"p1-ch2-class1","num":1,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":1,"assignedDay":1,"url":"https://www.youtube.com/watch?v=aEKzgHrQgW0","videoId":"aEKzgHrQgW0"},{"id":"p1-ch2-class2","num":2,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":2,"assignedDay":2,"url":"https://www.youtube.com/watch?v=EAFoLMfKPxQ","videoId":"EAFoLMfKPxQ"},{"id":"p1-ch2-class3","num":3,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":3,"assignedDay":3,"url":"https://www.youtube.com/watch?v=nAsctZll3k8","videoId":"nAsctZll3k8"},{"id":"p1-ch2-class4","num":4,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":4,"assignedDay":4,"url":"https://www.youtube.com/watch?v=pqcxN9B5ePs","videoId":"pqcxN9B5ePs"},{"id":"p1-ch2-class5","num":5,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":5,"assignedDay":5,"url":"https://www.youtube.com/watch?v=aHQ-9k1RdS0","videoId":"aHQ-9k1RdS0"},{"id":"p1-ch2-class6","num":6,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":6,"assignedDay":6,"url":"https://www.youtube.com/watch?v=WVLmo2XmqXY","videoId":"WVLmo2XmqXY"},{"id":"p1-ch2-class7","num":7,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":7,"assignedDay":7,"url":"https://www.youtube.com/watch?v=KJg8gzfcblo","videoId":"KJg8gzfcblo"},{"id":"p1-ch2-class8","num":8,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":8,"assignedDay":8,"url":"https://www.youtube.com/watch?v=zEQej71e6yo","videoId":"zEQej71e6yo"},{"id":"p1-ch2-class9","num":9,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":9,"assignedDay":9,"url":"https://www.youtube.com/watch?v=PfCYmg4RfLE","videoId":"PfCYmg4RfLE"},{"id":"p1-ch2-class10","num":10,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 1 · Chapter 2","classNum":10,"assignedDay":10,"url":"https://www.youtube.com/watch?v=Ovs3rxRfw8g","videoId":"Ovs3rxRfw8g"},{"id":"p2-ch1-class1","num":11,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":1,"assignedDay":1,"url":"https://www.youtube.com/watch?v=eeOnPoQ_Akk","videoId":"eeOnPoQ_Akk"},{"id":"p2-ch1-class2","num":12,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":2,"assignedDay":1,"url":"https://www.youtube.com/watch?v=2cQbli-WyBQ","videoId":"2cQbli-WyBQ"},{"id":"p2-ch1-class3","num":13,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":3,"assignedDay":2,"url":"https://www.youtube.com/watch?v=v-5rMOYObTI","videoId":"v-5rMOYObTI"},{"id":"p2-ch1-class4","num":14,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":4,"assignedDay":3,"url":"https://www.youtube.com/watch?v=SHNRkz3JkmA","videoId":"SHNRkz3JkmA"},{"id":"p2-ch1-class5","num":15,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":5,"assignedDay":4,"url":"https://www.youtube.com/watch?v=wzJZNCpn2qA","videoId":"wzJZNCpn2qA"},{"id":"p2-ch1-class6","num":16,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":6,"assignedDay":5,"url":"https://www.youtube.com/watch?v=wV938TGdnEg","videoId":"wV938TGdnEg"},{"id":"p2-ch1-class7","num":17,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":7,"assignedDay":6,"url":"https://www.youtube.com/watch?v=TZLrYXll5d8","videoId":"TZLrYXll5d8"},{"id":"p2-ch1-class8","num":18,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":8,"assignedDay":7,"url":"https://www.youtube.com/watch?v=QG5obHzK8Ps","videoId":"QG5obHzK8Ps"},{"id":"p2-ch1-class9","num":19,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":9,"assignedDay":7,"url":"https://www.youtube.com/watch?v=6E63-1kB1mQ","videoId":"6E63-1kB1mQ"},{"id":"p2-ch1-class10","num":20,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":10,"assignedDay":8,"url":"https://www.youtube.com/watch?v=rp6SlCz9ejY","videoId":"rp6SlCz9ejY"},{"id":"p2-ch1-class11","num":21,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":11,"assignedDay":9,"url":"https://www.youtube.com/watch?v=J-o7GQ_78Og","videoId":"J-o7GQ_78Og"},{"id":"p2-ch1-class12","num":22,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":12,"assignedDay":10,"url":"https://www.youtube.com/watch?v=AKWwvplxmSI","videoId":"AKWwvplxmSI"},{"id":"p2-ch1-class13","num":23,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":13,"assignedDay":11,"url":"https://www.youtube.com/watch?v=JSgUeF4pDDk","videoId":"JSgUeF4pDDk"},{"id":"p2-ch1-class14","num":24,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":14,"assignedDay":13,"url":"https://www.youtube.com/watch?v=rE4lVRgzsi4","videoId":"rE4lVRgzsi4"},{"id":"p2-ch1-class15","num":25,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 1","chapterNo":1,"sectionKey":"Paper 2 · Chapter 1","classNum":15,"assignedDay":13,"url":"https://www.youtube.com/watch?v=N-Mn43MDJ2k","videoId":"N-Mn43MDJ2k"},{"id":"p1-ch3-class1","num":26,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":1,"assignedDay":14,"url":"https://www.youtube.com/watch?v=javxGzNqElQ","videoId":"javxGzNqElQ"},{"id":"p1-ch3-class2","num":27,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":2,"assignedDay":14,"url":"https://www.youtube.com/watch?v=VDk9AsTphwc","videoId":"VDk9AsTphwc"},{"id":"p1-ch3-class3","num":28,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":3,"assignedDay":14,"url":"https://www.youtube.com/watch?v=hJvQfUqp-ss","videoId":"hJvQfUqp-ss"},{"id":"p1-ch3-class4","num":29,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":4,"assignedDay":15,"url":"https://www.youtube.com/watch?v=kI0RPshrv4E","videoId":"kI0RPshrv4E"},{"id":"p1-ch3-class5","num":30,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":5,"assignedDay":15,"url":"https://www.youtube.com/watch?v=Vso59p7i4lk","videoId":"Vso59p7i4lk"},{"id":"p1-ch3-class6","num":31,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":6,"assignedDay":16,"url":"https://www.youtube.com/watch?v=1JfXm6VmfiQ","videoId":"1JfXm6VmfiQ"},{"id":"p1-ch3-class7","num":32,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":7,"assignedDay":16,"url":"https://www.youtube.com/watch?v=-XajTgypS5k","videoId":"-XajTgypS5k"},{"id":"p1-ch3-class8","num":33,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":8,"assignedDay":16,"url":"https://www.youtube.com/watch?v=MGiGIjK_abY","videoId":"MGiGIjK_abY"},{"id":"p1-ch3-class9","num":34,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":9,"assignedDay":17,"url":"https://www.youtube.com/watch?v=9iZQdaD6qwc","videoId":"9iZQdaD6qwc"},{"id":"p1-ch3-class10","num":35,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":10,"assignedDay":17,"url":"https://www.youtube.com/watch?v=AE84vtWr5v4","videoId":"AE84vtWr5v4"},{"id":"p1-ch3-class11","num":36,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":11,"assignedDay":18,"url":"https://www.youtube.com/watch?v=hNm9sPKf0lA","videoId":"hNm9sPKf0lA"},{"id":"p1-ch3-class12","num":37,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":12,"assignedDay":18,"url":"https://www.youtube.com/watch?v=7pEjTLoddCY","videoId":"7pEjTLoddCY"},{"id":"p1-ch3-class13","num":38,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":13,"assignedDay":19,"url":"https://www.youtube.com/watch?v=G9l91tKCESo","videoId":"G9l91tKCESo"},{"id":"p1-ch3-class14","num":39,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":14,"assignedDay":19,"url":"https://www.youtube.com/watch?v=chbtM7lxFkM","videoId":"chbtM7lxFkM"},{"id":"p1-ch4-class1","num":40,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":1,"assignedDay":19,"url":"https://www.youtube.com/watch?v=Rn3zA6XRIas","videoId":"Rn3zA6XRIas"},{"id":"p1-ch4-class2","num":41,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":2,"assignedDay":20,"url":"https://www.youtube.com/watch?v=fiIXjJ23wWk","videoId":"fiIXjJ23wWk"},{"id":"p1-ch4-class3","num":42,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":3,"assignedDay":20,"url":"https://www.youtube.com/watch?v=qkjC_ezzX38","videoId":"qkjC_ezzX38"},{"id":"p1-ch4-class4","num":43,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":4,"assignedDay":21,"url":"https://www.youtube.com/watch?v=cNGqvaMZggs","videoId":"cNGqvaMZggs"},{"id":"p1-ch4-class5","num":44,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":5,"assignedDay":21,"url":"https://www.youtube.com/watch?v=AqhbDmGuPvk","videoId":"AqhbDmGuPvk"},{"id":"p1-ch4-class6","num":45,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 4","chapterNo":4,"sectionKey":"Paper 1 · Chapter 4","classNum":6,"assignedDay":22,"url":"https://www.youtube.com/watch?v=3j5NEiEvOvY","videoId":"3j5NEiEvOvY"},{"id":"p2-ch2-class1","num":46,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":1,"assignedDay":22,"url":"https://www.youtube.com/watch?v=SaY-fWmG9YA","videoId":"SaY-fWmG9YA"},{"id":"p2-ch2-class2","num":47,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":2,"assignedDay":22,"url":"https://www.youtube.com/watch?v=M96XuEXuOcA","videoId":"M96XuEXuOcA"},{"id":"p2-ch2-class3","num":48,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":3,"assignedDay":23,"url":"https://www.youtube.com/watch?v=S0DpRZxOY0k","videoId":"S0DpRZxOY0k"},{"id":"p2-ch2-class4","num":49,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":4,"assignedDay":23,"url":"https://www.youtube.com/watch?v=Vh_9c1rC7ZA","videoId":"Vh_9c1rC7ZA"},{"id":"p2-ch2-class5","num":50,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":5,"assignedDay":24,"url":"https://www.youtube.com/watch?v=eZ2-Aw9utMg","videoId":"eZ2-Aw9utMg"},{"id":"p2-ch2-class6","num":51,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":6,"assignedDay":24,"url":"https://www.youtube.com/watch?v=yr7KEODmDCw","videoId":"yr7KEODmDCw"},{"id":"p2-ch2-class7","num":52,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":7,"assignedDay":25,"url":"https://www.youtube.com/watch?v=Y9cIpzi-IHc","videoId":"Y9cIpzi-IHc"},{"id":"p2-ch2-class8","num":53,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":8,"assignedDay":25,"url":"https://www.youtube.com/watch?v=O5HSG7T7XLc","videoId":"O5HSG7T7XLc"},{"id":"p2-ch2-class9","num":54,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":9,"assignedDay":25,"url":"https://www.youtube.com/watch?v=aGYiElp0V-I","videoId":"aGYiElp0V-I"},{"id":"p2-ch2-class10","num":55,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":10,"assignedDay":26,"url":"https://www.youtube.com/watch?v=m2jqRudrRK0","videoId":"m2jqRudrRK0"},{"id":"p2-ch2-class11","num":56,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":11,"assignedDay":26,"url":"https://www.youtube.com/watch?v=HBTaLktJjg0","videoId":"HBTaLktJjg0"},{"id":"p2-ch2-class12","num":57,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 2","chapterNo":2,"sectionKey":"Paper 2 · Chapter 2","classNum":12,"assignedDay":27,"url":"https://www.youtube.com/watch?v=i5w2n7ZzvHM","videoId":"i5w2n7ZzvHM"},{"id":"p2-ch3-class1","num":58,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":1,"assignedDay":27,"url":"https://www.youtube.com/watch?v=17x-aFNjVM0","videoId":"17x-aFNjVM0"},{"id":"p2-ch3-class2","num":59,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":2,"assignedDay":28,"url":"https://www.youtube.com/watch?v=-evz6V8tE3g","videoId":"-evz6V8tE3g"},{"id":"p2-ch3-class3","num":60,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":3,"assignedDay":28,"url":"https://www.youtube.com/watch?v=q_A_v16dEOs","videoId":"q_A_v16dEOs"},{"id":"p2-ch3-class4","num":61,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":4,"assignedDay":28,"url":"https://www.youtube.com/watch?v=7jGPk5pAfLQ","videoId":"7jGPk5pAfLQ"},{"id":"p2-ch3-class5","num":62,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":5,"assignedDay":29,"url":"https://www.youtube.com/watch?v=Sq_Dmr4c1DE","videoId":"Sq_Dmr4c1DE"},{"id":"p2-ch3-class6","num":63,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":6,"assignedDay":29,"url":"https://www.youtube.com/watch?v=NBeA0LLYk-4","videoId":"NBeA0LLYk-4"},{"id":"p2-ch3-class7","num":64,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":7,"assignedDay":30,"url":"https://www.youtube.com/watch?v=uhQmYVoNuuA","videoId":"uhQmYVoNuuA"},{"id":"p2-ch3-class8","num":65,"paper":"Paper 2","paperKey":"p2","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 2 · Chapter 3","classNum":8,"assignedDay":30,"url":"https://www.youtube.com/watch?v=ZmEj9jvE-o8","videoId":"ZmEj9jvE-o8"}];
+    const CLASSES = [{"id":"p1-ch3-class1","num":1,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":1,"assignedDay":1,"url":"https://www.youtube.com/watch?v=javxGzNqElQ","videoId":"javxGzNqElQ"},{"id":"p1-ch3-class2","num":2,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":2,"assignedDay":1,"url":"https://www.youtube.com/watch?v=VDk9AsTphwc","videoId":"VDk9AsTphwc"},{"id":"p1-ch3-class3","num":3,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":3,"assignedDay":2,"url":"https://www.youtube.com/watch?v=hJvQfUqp-ss","videoId":"hJvQfUqp-ss"},{"id":"p1-ch3-class4","num":4,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":4,"assignedDay":3,"url":"https://www.youtube.com/watch?v=kI0RPshrv4E","videoId":"kI0RPshrv4E"},{"id":"p1-ch3-class5","num":5,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":5,"assignedDay":4,"url":"https://www.youtube.com/watch?v=Vso59p7i4lk","videoId":"Vso59p7i4lk"},{"id":"p1-ch3-class6","num":6,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":6,"assignedDay":5,"url":"https://www.youtube.com/watch?v=1JfXm6VmfiQ","videoId":"1JfXm6VmfiQ"},{"id":"p1-ch3-class7","num":7,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":7,"assignedDay":6,"url":"https://www.youtube.com/watch?v=-XajTgypS5k","videoId":"-XajTgypS5k"},{"id":"p1-ch3-class8","num":8,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":8,"assignedDay":7,"url":"https://www.youtube.com/watch?v=MGiGIjK_abY","videoId":"MGiGIjK_abY"},{"id":"p1-ch3-class9","num":9,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":9,"assignedDay":8,"url":"https://www.youtube.com/watch?v=9iZQdaD6qwc","videoId":"9iZQdaD6qwc"},{"id":"p1-ch3-class10","num":10,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":10,"assignedDay":9,"url":"https://www.youtube.com/watch?v=AE84vtWr5v4","videoId":"AE84vtWr5v4"},{"id":"p1-ch3-class11","num":11,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":11,"assignedDay":10,"url":"https://www.youtube.com/watch?v=hNm9sPKf0lA","videoId":"hNm9sPKf0lA"},{"id":"p1-ch3-class12","num":12,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":12,"assignedDay":11,"url":"https://www.youtube.com/watch?v=7pEjTLoddCY","videoId":"7pEjTLoddCY"},{"id":"p1-ch3-class13","num":13,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":13,"assignedDay":12,"url":"https://www.youtube.com/watch?v=G9l91tKCESo","videoId":"G9l91tKCESo"},{"id":"p1-ch3-class14","num":14,"paper":"Paper 1","paperKey":"p1","chapter":"Chapter 3","chapterNo":3,"sectionKey":"Paper 1 · Chapter 3","classNum":14,"assignedDay":13,"url":"https://www.youtube.com/watch?v=chbtM7lxFkM","videoId":"chbtM7lxFkM"}];
 
-    const TOTAL_DAYS = 30;
-    const STORAGE_KEY = 'chemistry_tracker_30_v1';
-    const DB_NAME = 'ChemistryTrackerDB';
+    const TOTAL_DAYS = 13;
+    const STORAGE_KEY = 'chemistry_p1_ch3_tracker_v1';
+    const DB_NAME = 'ChemistryPaper1Chapter3TrackerDB';
     const DB_VERSION = 1;
     const DB_STORE = 'state';
     const VALID_IDS = new Set(CLASSES.map(c => c.id));
     const SECTIONS = [...new Set(CLASSES.map(c => c.sectionKey))];
-    const STUDY_ORDER = [
-      'Paper 2 · Chapter 1',
-      'Paper 1 · Chapter 3',
-      'Paper 1 · Chapter 4',
-      'Paper 2 · Chapter 2',
-      'Paper 2 · Chapter 3'
-    ];
+    const STUDY_ORDER = ['Paper 1 · Chapter 3'];
     const ACCENTS = {
       cyan:    { hex: '#22d3ee', rgb: '34, 211, 238', ink: '#020617' },
       emerald: { hex: '#34d399', rgb: '52, 211, 153', ink: '#022c22' },
@@ -371,12 +365,12 @@
     }
     function defaultState() {
       return {
-        startDate: getLocalDateStr(),
+        startDate: '2026-12-25',
         completed: {},
         strictMode: true,
         soundEnabled: true,
         accent: 'emerald',
-        customTitle: 'Chemistry',
+        customTitle: 'Paper 1 · Chapter 3',
         selectedDay: null,
         updatedAt: 0
       };
@@ -392,12 +386,12 @@
         }
       }
       return {
-        startDate: isValidDateStr(p.startDate) ? p.startDate : getLocalDateStr(),
+        startDate: isValidDateStr(p.startDate) ? p.startDate : '2026-12-25',
         completed: clean,
         strictMode: typeof p.strictMode === 'boolean' ? p.strictMode : true,
         soundEnabled: typeof p.soundEnabled === 'boolean' ? p.soundEnabled : true,
         accent: ACCENTS[p.accent] ? p.accent : 'emerald',
-        customTitle: (typeof p.customTitle === 'string' && p.customTitle.trim()) ? p.customTitle.trim().slice(0, 32) : 'Chemistry',
+        customTitle: (typeof p.customTitle === 'string' && p.customTitle.trim()) ? p.customTitle.trim().slice(0, 32) : 'Paper 1 · Chapter 3',
         selectedDay: Number.isInteger(p.selectedDay) && p.selectedDay >= 1 && p.selectedDay <= TOTAL_DAYS ? p.selectedDay : null,
         updatedAt: typeof p.updatedAt === 'number' && Number.isFinite(p.updatedAt) ? p.updatedAt : 0
       };
@@ -467,7 +461,7 @@
       root.setProperty('--accent-rgb', a.rgb);
       root.setProperty('--accent-ink', a.ink);
       const bt = document.getElementById('brandTitle');
-      if (bt) bt.textContent = state.customTitle || 'Chemistry';
+      if (bt) bt.textContent = state.customTitle || 'Paper 1 · Chapter 3';
     }
     function updateStorageUI() {
       const warn = document.getElementById('storageWarningBanner');
@@ -715,8 +709,7 @@
 
     function renderChapters() {
       return `
-        ${renderChapterGroup('Paper 1', 'Paper 1', '3 chapters · 30 classes · Days 1–30')}
-        ${renderChapterGroup('Paper 2', 'Paper 2', '3 chapters · 35 classes · Days 1–30')}
+        ${renderChapterGroup('Paper 1', 'Paper 1 · Chapter 3', '14 video classes · Dec 25, 2026 – Jan 6, 2027')}
       `;
     }
 
@@ -737,7 +730,7 @@
       grid += '</div>';
       const selItems = CLASSES.filter(v => v.assignedDay === sel);
       return `
-        <div><h1 class="font-display text-2xl font-bold text-white">30-Day Schedule</h1><p class="text-xs text-zinc-400 mt-0.5">Select any day to view its classes.</p></div>
+        <div><h1 class="font-display text-2xl font-bold text-white">13-Day Schedule</h1><p class="text-xs text-zinc-400 mt-0.5">Select any day to view its classes.</p></div>
         <div class="bento-card rounded-3xl p-4">${grid}</div>
         <div class="space-y-2.5"><h2 class="font-display text-base font-bold text-white">Day ${sel} · ${[...new Set(selItems.map(c => c.sectionKey))].join(' · ')}</h2>${selItems.map(v => renderLectureRow(v, stats.timing)).join('')}</div>
       `;
@@ -885,7 +878,7 @@
     };
 
     function syncSettingsUI() {
-      document.getElementById('customTitleInput').value = state.customTitle || 'Chemistry';
+      document.getElementById('customTitleInput').value = state.customTitle || 'Paper 1 · Chapter 3';
       document.getElementById('startDateInput').value = state.startDate;
       const sb = document.getElementById('strictToggleBtn');
       sb.textContent = state.strictMode ? 'ON' : 'OFF';
@@ -936,7 +929,7 @@
     document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
     document.getElementById('settingsModal').addEventListener('click', e => { if (e.target.id === 'settingsModal') closeSettings(); });
     document.getElementById('customTitleInput').addEventListener('input', e => {
-      state.customTitle = e.target.value.trim() || 'Chemistry';
+      state.customTitle = e.target.value.trim() || 'Paper 1 · Chapter 3';
       saveState(); applyTheme();
     });
     document.querySelectorAll('.accent-swatch').forEach(btn => btn.addEventListener('click', () => {
@@ -958,7 +951,7 @@
     window.exportBackupJson = function() {
       const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const u = URL.createObjectURL(b), a = document.createElement('a');
-      a.href = u; a.download = `chemistry-${TOTAL_DAYS}-day-backup-${getLocalDateStr()}.json`; a.click(); URL.revokeObjectURL(u);
+      a.href = u; a.download = `paper1-chapter3-${TOTAL_DAYS}-day-backup-${getLocalDateStr()}.json`; a.click(); URL.revokeObjectURL(u);
       showToast('Backup exported.', 'success');
     };
     document.getElementById('exportJsonBtn').addEventListener('click', window.exportBackupJson);
